@@ -6,7 +6,7 @@ import type { DerivedRoundInput, DerivedState } from '../domain/derived-types.js
 export async function loadDerivedInputs(db: DB): Promise<DerivedRoundInput[]> {
   const rounds = await db
     .selectFrom('rounds')
-    .select(['id', 'number', 'season_code', 'status', 'source'])
+    .select(['id', 'number', 'season_code', 'status', 'source', 'ticket_not_placed'])
     .orderBy('number')
     .execute();
   const picks = await db
@@ -46,6 +46,7 @@ export async function loadDerivedInputs(db: DB): Promise<DerivedRoundInput[]> {
     seasonCode: r.season_code,
     status: r.status,
     source: r.source,
+    ticketNotPlaced: r.ticket_not_placed === 1,
     suspendedMemberIds: suspendedByRound.get(r.id) ?? [],
     picks: byRound.get(r.id) ?? [],
   }));

@@ -186,4 +186,22 @@ describe('computeDerived: suspension (BR-37)', () => {
     expect(d.rounds.get(rounds[5]!.roundId)!.after[3]!.missStreak).toBe(5);
     expect(d.cooldownForNextRound('E2026')).toEqual([3]);
   });
+  it('BR-42: a round whose ticket was not placed does not change streaks (no cooldown, no fire)', () => {
+    const rounds: DerivedRoundInput[] = [];
+    for (let n = 1; n <= 4; n++) rounds.push(round(n, ['hit', 'hit', 'hit', 'miss']));
+    rounds.push({ ...round(5, ['hit', 'hit', 'hit', 'miss']), ticketNotPlaced: true });
+    rounds.push(round(6, ['hit', 'hit', 'hit', 'hit']));
+    const d = computeDerived(rounds);
+    const r5 = d.rounds.get(rounds[4]!.roundId)!;
+    const r6 = d.rounds.get(rounds[5]!.roundId)!;
+    // member 4: 4 counted misses, the unplaced 5th does not count → no cooldown in round 6
+    expect(r5.after[4]!.missStreak).toBe(4);
+    expect(r6.expectedCooldownMemberIds).toEqual([]);
+    // member 1: hits in 1-4 light the fire at 3; round 5 neither extends nor breaks the streak
+    expect(r5.after[1]!.hitStreak).toBe(4);
+    expect(r5.fireChanges).toEqual([]);
+    // blame still counts (BR-42)
+    expect(r5.blame).toBe(4);
+    expect(d.cooldownForNextRound('E2026')).toEqual([]);
+  });
 });
