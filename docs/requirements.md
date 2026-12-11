@@ -566,7 +566,7 @@ Kriterijumi prihvatanja:
 **Kao** admin, **želim** da označim kolo čiji tiket nije uplaćen i da izreknem blažu meru, **kako bi** bilans bio tačan, a propust zabeležen.
 **Izvor:** FR-32, BR-42, P-27
 
-1. KADA admin označi kolo sa „tiket nije uplaćen” uz napomenu, ONDA sistem ĆE to kolo računati sa uplatom i dobitkom 0 u bilansu i statistici novca, a tipove tog kola ĆE i dalje računati u statistiku članova.
+1. KADA admin označi kolo sa „tiket nije uplaćen” uz napomenu, ONDA sistem ĆE to kolo računati sa uplatom i dobitkom 0 u bilansu i statistici novca, a tipove tog kola ĆE i dalje računati u pogotke i blejm, ali NEĆE menjati nizove (hlađenje, vatrica).
 2. AKO admin označi neuplaćen tiket bez napomene, ONDA sistem ĆE odbiti izmenu.
 3. Sistem ĆE javno prikazivati napomenu kola i oznaku neuplaćenog tiketa u detalju kola i istoriji.
 4. KADA član dobije drugo aktivno upozorenje, ONDA sistem ĆE automatski izreći opomenu i označiti oba upozorenja kao iskorišćena.

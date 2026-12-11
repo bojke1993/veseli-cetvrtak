@@ -70,6 +70,7 @@ export function computeDerived(input: DerivedRoundInput[]): DerivedState {
     for (const p of personal) {
       const id = p.memberId!;
       if (cooldownSet.has(id)) continue; // a cooldown round never changes streaks (BR-20)
+      if (r.ticketNotPlaced) continue; // BR-42: a ticket that was not placed never changes streaks
       const m = state[id]!;
       if (p.result === 'hit') {
         m.hitStreak += 1;

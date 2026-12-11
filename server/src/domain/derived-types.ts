@@ -10,6 +10,8 @@ export interface DerivedRoundInput {
   source?: RoundSource;
   /** BR-37: members sitting this round out on a suspension (their slot is a team pick, but it is not a cooldown). */
   suspendedMemberIds?: number[];
+  /** BR-42: the ticket was not placed — personal picks of this round do not change streaks. */
+  ticketNotPlaced?: boolean;
   picks: Array<{
     slot: number;
     kind: PickKind;
